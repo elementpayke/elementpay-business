@@ -8,6 +8,7 @@ import { Eye, EyeOff, ArrowRight, CheckCircle2, Loader2, MailWarning } from "luc
 import { useAuth } from "@/lib/AuthContext";
 import { resendVerification } from "@/lib/auth";
 import SocialAuthButtons from "@/components/auth/SocialAuthButtons";
+import { safeNextPath } from "@/lib/safeNextPath";
 
 function isUnverifiedEmailError(message: string) {
   const msg = message.toLowerCase();
@@ -32,7 +33,7 @@ function LoginForm() {
   const [loading, setLoading] = useState(false);
   const justVerified = params.get("verified") === "true";
   const nextParam = params.get("next");
-  const nextPath = nextParam && nextParam.startsWith("/") ? nextParam : "/dashboard";
+  const nextPath = safeNextPath(nextParam);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
